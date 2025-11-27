@@ -70,4 +70,76 @@ employee1 = Employee()
 print('nama dari person', person1.nama)
 print('nama dari employee', employee1.nama)
 print('gaji dari employee',employee1.gaji)
-print('gaji dari person',person1.gaji)
+
+
+# Class - Polymorphism
+class Bird:
+     def intro(self):
+       print("There are different types of birds")
+ 
+     def flight(self):
+       print("Most of the birds can fly but some cannot")
+class parrot(Bird):
+     def flight(self):
+       print("Parrots can fly")
+class penguin(Bird):
+     def flight(self):
+       print("Penguins do not fly")
+obj_bird = Bird()
+obj_parr = parrot()
+obj_peng = penguin()
+obj_bird.intro()
+obj_bird.flight()
+obj_parr.intro()
+obj_parr.flight()
+obj_peng.intro()
+obj_peng.flight()
+
+
+# Class - Encapsulation
+# Single Underscore
+class Orang:
+    def __init__(self, name, age=0):
+        self.name = name
+        self._age = age
+    def tampilkan(self):
+        print(self.name)
+        print(self._age)
+orang_obj = Orang('Budi', 30)
+orang_obj.tampilkan() #mengakses melalui metode
+print(orang_obj.name) #mengakses langsung variable
+print(orang_obj._age) #mengakses langsung variable
+
+# Double Underscore
+class Orang:
+    def __init__(self, name, age=0):
+        self.name = name
+        self.__age = age
+    def tampilkan(self):
+        print(self.name)
+        print(self.__age)
+orang_obj = Orang('Budi', 30)
+orang_obj.tampilkan() #mengakses melalui metode
+print(orang_obj.name) #mengakses langsung variable
+
+
+# Class - Abstraction
+from abc import ABC, abstractmethod 
+
+class MobilMewah(ABC):  
+    @abstractmethod 
+    def harga(self):   
+        pass  
+class Tesla(MobilMewah):   
+    def harga(self):   
+        print("Harga mobil ini 2 Milliar Rupiah")   
+class Lexus(MobilMewah):   
+    def harga(self):   
+        print("Harga mobil ini 3 Milliar Rupiah")  
+class Ferrari(MobilMewah):   
+    def harga(self):   
+        print("Harga mobil ini 10 Milliar Rupiah")  
+tesla_obj = Tesla()
+tesla_obj.harga()
+ferrari_obj = Ferrari()
+ferrari_obj.harga()
